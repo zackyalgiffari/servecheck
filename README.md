@@ -10,9 +10,9 @@ You give a model, a latency target (time per output token, TPOT), and how many r
 estimates the TPOT for every GPU × GPU count (1, 2, 4, 8) and prices each setup with current on-demand rates, fetched
 from the GPU providers' own APIs. It then recommends the cheapest setup that meets the target.
 
-![ServeCheck recommending one RTX 5090 for Qwen3-8B at a 50 ms target, with a chart of speed against cost for every priced setup](docs/screenshot.jpg)
+![Demo: for Qwen3-8B at a 50 ms target, ServeCheck recommends one RTX 5090 and shows every priced setup on a chart of speed against cost and in a sortable table; switched to Llama-3.3-70B at 30 ms, it recommends four RTX 5090s](docs/demo.gif)
 
-*The prices in this screenshot are made up. When you run ServeCheck, it shows current prices from the providers.*
+*The prices in this demo are made up. When you run ServeCheck, it shows current prices from the providers.*
 
 - **No benchmarks needed to start.** Estimates take under a second for all 18 GPUs × 4 GPU counts.
 - **One short run makes it sharper.** Upload a `vllm bench serve` result from the GPU you plan to rent to calibrate
