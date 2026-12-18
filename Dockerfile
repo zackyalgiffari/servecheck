@@ -11,7 +11,7 @@ RUN bun install --frozen-lockfile
 COPY frontend/ ./
 RUN bun run build
 
-FROM python:3.12-slim AS backend
+FROM python:3.15-slim AS backend
 COPY --from=ghcr.io/astral-sh/uv:0.11 /uv /usr/local/bin/uv
 # git installs ServeRoofline, which is pinned to a commit on GitHub (it is not on PyPI).
 RUN apt-get update && apt-get install -y --no-install-recommends git && rm -rf /var/lib/apt/lists/*
@@ -25,7 +25,7 @@ RUN uv sync --frozen --no-dev --no-install-project ${EXTRAS:+--extra $EXTRAS}
 COPY backend/ ./
 RUN uv sync --frozen --no-dev --no-editable ${EXTRAS:+--extra $EXTRAS}
 
-FROM python:3.12-slim
+FROM python:3.15-slim
 LABEL org.opencontainers.image.title="ServeCheck" \
       org.opencontainers.image.description="Pick the cheapest GPU that meets an LLM serving latency target." \
       org.opencontainers.image.licenses="Apache-2.0" \
