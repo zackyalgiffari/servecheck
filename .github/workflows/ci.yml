@@ -32,6 +32,11 @@ jobs:
           python-version: "3.12"
           enable-cache: true
           cache-dependency-glob: backend/uv.lock
+      - name: OpenMP runtime for XGBoost (macOS)
+        if: runner.os == 'macOS'
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: "1"
+        run: brew install libomp
       - run: uv sync --locked --all-extras
       - if: runner.os == 'Linux'
         run: |
@@ -87,26 +92,28 @@ jobs:
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
           bun-version: "1.4.5"
-      - name: Start with run.sh
-        if: runner.os != 'Windows'
+      - name: OpenMP runtime for XGBoost (macOS)
+        if: runner.os == 'macOS'
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: "1"
+        run: brew install libomp
+      # Start and check in one step, so the server lives exactly as long as the checks. (On the first CI run, a server
+      # started by an earlier step on Windows stopped while bun was still installing.)
+      - name: Start it like a new user, then check the UI and API
         shell: bash
         run: |
-          ./run.sh --port 8765 --no-browser > serve.log 2>&1 &
-          echo "$!" > serve.pid
-      - name: Start with run.ps1
-        if: runner.os == 'Windows'
-        shell: pwsh
-        run: |
-          $p = Start-Process powershell -PassThru -WindowStyle Hidden -RedirectStandardOutput serve.log -RedirectStandardError serve.err -ArgumentList @(
-            '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', '.\run.ps1', '-Port', '8765', '-NoBrowser')
-          $p.Id | Out-File serve.pid
-      - name: The UI and API answer
-        shell: bash
-        run: |
+          if [ "$RUNNER_OS" = Windows ]; then
+            powershell -NoProfile -ExecutionPolicy Bypass -File ./run.ps1 -Port 8765 -NoBrowser > serve.log 2>&1 &
+          else
+            ./run.sh --port 8765 --no-browser > serve.log 2>&1 &
+          fi
+          pid=$!
           for _ in $(seq 1 240); do
             if curl -sf http://127.0.0.1:8765/api/health > /dev/null; then break; fi
+            if ! kill -0 "$pid" 2> /dev/null; then echo "::error::ServeCheck stopped before it answered."; exit 1; fi
             sleep 2
           done
+          curl -sf http://127.0.0.1:8765/api/health > /dev/null || { echo "::error::No answer after 8 minutes."; exit 1; }
           curl -sf http://127.0.0.1:8765/ | grep -q "<title>ServeCheck"
           curl -sf -X POST http://127.0.0.1:8765/api/v1/estimate -H 'content-type: application/json' \
             -d '{"model":{"repo":"Qwen/Qwen3-8B"},"concurrency":8,"target_tpot_ms":50}' | grep -q '"rows"'
@@ -115,7 +122,7 @@ jobs:
       - name: Server log
         if: always()
         shell: bash
-        run: cat serve.log serve.err 2>/dev/null || true
+        run: cat serve.log 2> /dev/null || true
 
   docker:
     runs-on: ubuntu-latest

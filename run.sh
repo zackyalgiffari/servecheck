@@ -28,6 +28,13 @@ need() {
 need git "https://git-scm.com/downloads"
 need uv "https://docs.astral.sh/uv/getting-started/installation/"
 need bun "https://bun.sh/docs/installation"
+# The XGBoost wheel that ServeRoofline pins does not ship the OpenMP runtime on macOS; it looks for Homebrew's.
+if [ "$(uname -s)" = Darwin ] && [ ! -e /opt/homebrew/opt/libomp/lib/libomp.dylib ] \
+  && [ ! -e /usr/local/opt/libomp/lib/libomp.dylib ]; then
+  echo "On macOS, ServeCheck needs the OpenMP runtime. Install it with Homebrew (https://brew.sh):" >&2
+  echo "  brew install libomp" >&2
+  exit 1
+fi
 
 if [ "$REBUILD" = 1 ] || [ ! -f "$ROOT/frontend/dist/index.html" ]; then
   echo "Building the web UI..."

@@ -19,7 +19,8 @@ Thanks for helping. Bug reports, provider requests, accuracy findings and code a
 
 ## Set up
 
-You need [uv](https://docs.astral.sh/uv/) and [bun](https://bun.sh). uv installs Python 3.12 when it is missing.
+You need [uv](https://docs.astral.sh/uv/) and [bun](https://bun.sh), and on macOS `brew install libomp`. uv installs
+Python 3.12 when it is missing.
 
 ```bash
 make install     # uv sync --all-extras, bun install

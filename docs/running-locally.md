@@ -11,6 +11,9 @@ You need three tools:
 - [uv](https://docs.astral.sh/uv/getting-started/installation/), which also installs Python 3.12 if you lack it;
 - [bun](https://bun.sh/docs/installation), to build the web UI.
 
+On macOS you also need the OpenMP runtime, which XGBoost (part of the estimator) loads from Homebrew:
+`brew install libomp`. `run.sh` checks for it and stops with that hint when it is missing.
+
 ### macOS, Linux and WSL
 
 ```bash
@@ -115,6 +118,8 @@ All from the `backend` folder, with `uv run` in front:
 
 - **"ServeCheck needs bun" (or uv, git).** Install it from the link printed, open a new terminal, and run the script
   again.
+- **macOS: "XGBoost Library (libxgboost.dylib) could not be loaded"** or **"needs the OpenMP runtime".** Run
+  `brew install libomp`, then start ServeCheck again.
 - **Port 8000 is in use.** `./run.sh --port 8080` (or `.\run.ps1 -Port 8080`), or `ports: ["127.0.0.1:8080:8000"]` in
   `docker-compose.yml`.
 - **"Unknown host".** Open ServeCheck at `http://127.0.0.1:8000` or `http://localhost:8000`. Other names are refused
