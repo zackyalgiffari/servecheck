@@ -25,3 +25,8 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    ignore:
+      # Python stays at 3.12: ServeRoofline pins exact numpy, scipy and xgboost builds. Move it by hand, together with
+      # ServeRoofline (docs/upgrading-serveroofline.md).
+      - dependency-name: python
+        update-types: ["version-update:semver-minor", "version-update:semver-major"]
