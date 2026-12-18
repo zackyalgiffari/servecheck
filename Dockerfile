@@ -4,7 +4,8 @@
 #   docker build -t servecheck .
 #   docker build --build-arg EXTRAS=aws -t servecheck:aws .   # with the AWS price provider (boto3)
 
-FROM oven/bun:1.4 AS frontend
+# The built UI is static files, the same for every platform: build it once, natively, even for an arm64 image.
+FROM --platform=$BUILDPLATFORM oven/bun:1.4 AS frontend
 WORKDIR /app/frontend
 COPY frontend/package.json frontend/bun.lock ./
 RUN bun install --frozen-lockfile
