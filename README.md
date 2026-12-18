@@ -31,7 +31,7 @@ your machine except to reach the provider they belong to. Pick one of two ways:
 ### From source (macOS, Linux, WSL, Windows)
 
 You need [git](https://git-scm.com/downloads), [uv](https://docs.astral.sh/uv/getting-started/installation/) and
-[bun](https://bun.sh/docs/installation).
+[bun](https://bun.sh/docs/installation). On macOS, also the OpenMP runtime: `brew install libomp`.
 
 ```bash
 git clone https://github.com/zackyalgiffari/servecheck.git
@@ -165,8 +165,8 @@ Not in scope: running benchmarks in the cloud for you, tuning the serving engine
 
 ## Development
 
-Requirements: [uv](https://docs.astral.sh/uv/) and [bun](https://bun.sh). Python 3.12 is used, because ServeRoofline
-pins exact versions of scipy and xgboost.
+Requirements: [uv](https://docs.astral.sh/uv/) and [bun](https://bun.sh), plus `brew install libomp` on macOS. Python
+3.12 is used, because ServeRoofline pins exact versions of scipy and xgboost.
 
 ```bash
 make install     # backend and frontend dependencies
