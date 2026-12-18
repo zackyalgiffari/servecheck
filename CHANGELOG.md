@@ -28,5 +28,11 @@ The first public release.
   cross-site requests, request size limits, and security headers.
 - A multi-arch container image with a health check and a `/data` volume, and a Compose file.
 
+### Requirements
+
+- From source: git, uv and bun. On macOS, also the OpenMP runtime (`brew install libomp`), which the pinned
+  XGBoost build loads from Homebrew; `run.sh` checks for it.
+- With Docker: Docker with Compose. Images are built for `linux/amd64` and `linux/arm64`.
+
 [Unreleased]: https://github.com/zackyalgiffari/servecheck/compare/v0.1.0...HEAD
 [0.1.0]: https://github.com/zackyalgiffari/servecheck/releases/tag/v0.1.0
