@@ -1,0 +1,18 @@
+{
+  "_comment": "Synthetic offers for tests. The prices are made up; they are not any provider's data.",
+  "offers": [
+    {"gpu_key": "rtx4090", "provider": "TestCloud", "instance": "tc.4090x1", "num_gpus": 1, "hourly_usd": 0.6, "region": "test-1", "available": true},
+    {"gpu_key": "rtx4090", "provider": "TestCloud", "instance": "tc.4090x2", "num_gpus": 2, "hourly_usd": 1.2, "region": "test-1", "available": true},
+    {"gpu_key": "rtx5090", "provider": "TestMarket", "instance": "tm.5090x8", "num_gpus": 8, "hourly_usd": 5.2, "region": "test-2", "available": true, "kind": "marketplace"},
+    {"gpu_key": "rtxa6000", "provider": "TestCloud", "instance": "tc.a6000x1", "num_gpus": 1, "hourly_usd": 0.5, "region": "test-1", "available": true},
+    {"gpu_key": "rtxa6000", "provider": "TestCloud", "instance": "tc.a6000x2", "num_gpus": 2, "hourly_usd": 1.0, "region": "test-1", "available": false},
+    {"gpu_key": "l40s", "provider": "TestCloud", "instance": "tc.l40sx1", "num_gpus": 1, "hourly_usd": 1.0, "region": "test-1", "available": null},
+    {"gpu_key": "l4", "provider": "TestMarket", "instance": "tm.l4x1", "num_gpus": 1, "hourly_usd": 0.4, "region": "test-2", "available": true, "kind": "marketplace"},
+    {"gpu_key": "h100", "provider": "TestCloud", "instance": "tc.h100x1", "num_gpus": 1, "hourly_usd": 3.0, "region": "test-1", "available": true},
+    {"gpu_key": "h100", "provider": "OtherCloud", "instance": "oc.h100x8", "num_gpus": 8, "hourly_usd": 80.0, "region": "test-3", "available": null},
+    {"gpu_key": "h200", "provider": "OtherCloud", "instance": "oc.h200x8", "num_gpus": 8, "hourly_usd": 80.0, "region": "test-3", "available": null},
+    {"gpu_key": "b200", "provider": "OtherCloud", "instance": "oc.b200x8", "num_gpus": 8, "hourly_usd": 112.0, "region": "test-3", "available": null},
+    {"gpu_key": "a100", "provider": "OtherCloud", "instance": "oc.a100x8", "num_gpus": 8, "hourly_usd": 32.0, "region": "test-3", "available": null},
+    {"gpu_key": "mi300x", "provider": "OtherCloud", "instance": "oc.mi300xx8", "num_gpus": 8, "hourly_usd": 48.0, "region": "test-3", "available": null}
+  ]
+}

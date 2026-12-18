@@ -1,0 +1,9 @@
+{
+  "_comment": "Synthetic, in the shape of the RunPod REST v2 GPU catalog. Prices are made up.",
+  "gpus": [
+    {"id": "NVIDIA GeForce RTX 4090", "name": "RTX 4090", "manufacturer": "NVIDIA", "memory": 24, "secure": true, "community": true, "price": {"secure": 0.5, "community": 0.3}, "maxCount": {"secure": 8, "community": 2}},
+    {"id": "NVIDIA H100 80GB HBM3", "name": "H100 SXM", "manufacturer": "NVIDIA", "memory": 80, "secure": true, "community": false, "price": {"secure": 3.0, "community": 1.0}, "maxCount": {"secure": 8, "community": 8}},
+    {"id": "NVIDIA H100 PCIe", "name": "H100 PCIe", "manufacturer": "NVIDIA", "memory": 80, "secure": true, "community": true, "price": {"secure": 2.0, "community": 1.5}, "maxCount": {"secure": 8, "community": 8}},
+    {"id": "AMD Instinct MI300X OAM", "name": "MI300X", "manufacturer": "AMD", "memory": 192, "secure": true, "community": false, "price": {"secure": 2.5}, "maxCount": {"secure": 1}}
+  ]
+}

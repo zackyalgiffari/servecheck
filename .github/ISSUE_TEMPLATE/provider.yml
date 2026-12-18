@@ -1,0 +1,29 @@
+name: Price provider request
+description: Ask for a GPU provider's prices to be added.
+labels: [provider]
+body:
+  - type: input
+    id: provider
+    attributes:
+      label: Provider
+    validations:
+      required: true
+  - type: input
+    id: api
+    attributes:
+      label: Pricing API documentation
+      description: ServeCheck only uses documented APIs, never scraping.
+    validations:
+      required: true
+  - type: dropdown
+    id: auth
+    attributes:
+      label: Does the API need a key?
+      options: ["No", "Yes, free", "Yes, needs an account with billing", "Not sure"]
+    validations:
+      required: true
+  - type: textarea
+    id: gpus
+    attributes:
+      label: GPUs it rents
+      description: Exact parts if you know them (H100 SXM or PCIe, A100 40 or 80 GB).

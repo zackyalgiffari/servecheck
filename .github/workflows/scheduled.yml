@@ -1,0 +1,80 @@
+name: Scheduled checks
+
+# Weekly: are the price APIs still answering in the shape the adapters expect, is the estimator still accurate, and
+# has ServeRoofline moved on from the pinned commit?
+on:
+  schedule:
+    - cron: "17 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  live-prices:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      # Optional repository secrets; providers without one are skipped.
+      RUNPOD_API_KEY: ${{ secrets.RUNPOD_API_KEY }}
+      LAMBDA_API_KEY: ${{ secrets.LAMBDA_API_KEY }}
+      GCP_API_KEY: ${{ secrets.GCP_API_KEY }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.12"
+          enable-cache: true
+          cache-dependency-glob: backend/uv.lock
+      - run: uv sync --locked
+      - run: uv run pytest -m live -rs -o addopts=""
+
+  accuracy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.12"
+          enable-cache: true
+          cache-dependency-glob: backend/uv.lock
+      - run: uv sync --locked
+      - name: Score estimates against ServeRoofline-Bench test runs
+        run: |
+          set -o pipefail
+          { echo '```'; uv run python scripts/eval_bench.py; echo '```'; } | tee -a "$GITHUB_STEP_SUMMARY"
+
+  upstream:
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Open an issue when ServeRoofline has new commits
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pinned=$(sed -n 's/^SERVEROOFLINE_COMMIT = "\(.*\)"$/\1/p' backend/servecheck/config.py)
+          latest=$(git ls-remote https://github.com/ymoslem/ServeRoofline HEAD | cut -f1)
+          echo "pinned $pinned, upstream $latest"
+          if [ "$pinned" = "$latest" ]; then exit 0; fi
+          title="ServeRoofline has new commits upstream"
+          if gh issue list --state open --search "in:title \"$title\"" --json number --jq 'length' | grep -qv '^0$'; then
+            echo "an issue is already open"; exit 0
+          fi
+          gh issue create --title "$title" --label dependencies --body "ServeCheck pins ServeRoofline at \`$pinned\`; upstream is at \`$latest\`.
+
+          Compare: https://github.com/ymoslem/ServeRoofline/compare/$pinned...$latest
+
+          Follow docs/upgrading-serveroofline.md to upgrade, and run the accuracy check before merging."

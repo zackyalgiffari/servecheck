@@ -1,0 +1,19 @@
+ServeCheck
+Copyright 2026 The ServeCheck authors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Third-party components:
+
+- ServeRoofline (https://github.com/ymoslem/ServeRoofline), by Yasmin Moslem and John D. Kelleher, licensed under the
+  Apache License, Version 2.0. ServeCheck depends on it as a library, pinned to commit
+  dccf988e24bb4daa0271e5778ddd3bbd10615734, and does not modify it.
+
+- The Archivo typeface, bundled with the web interface through @fontsource-variable/archivo, licensed under the SIL
+  Open Font License, Version 1.1.
+
+- ServeRoofline-Bench (https://huggingface.co/datasets/ymoslem/ServeRoofline-Bench), licensed under CC BY 4.0. The
+  accuracy script (backend/scripts/eval_bench.py) downloads it when run; it is not redistributed here.
+
+GPU prices are not part of this product. A running ServeCheck server fetches them from each provider's API; their use
+is subject to that provider's terms, linked from docs/providers.md.

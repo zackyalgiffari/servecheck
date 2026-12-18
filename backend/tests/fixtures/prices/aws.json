@@ -1,0 +1,10 @@
+{
+  "_comment": "Synthetic, in the shape of AWS Price List Query API GetProducts items (each PriceList entry is a JSON string). Prices are made up.",
+  "items": [
+    {"product": {"sku": "SKU1", "attributes": {"instanceType": "p5.48xlarge", "regionCode": "us-east-1"}}, "terms": {"OnDemand": {"SKU1.T": {"priceDimensions": {"SKU1.T.R": {"unit": "Hrs", "pricePerUnit": {"USD": "50.0000000000"}}}}}}},
+    {"product": {"sku": "SKU2", "attributes": {"instanceType": "p5.48xlarge", "regionCode": "us-west-2"}}, "terms": {"OnDemand": {"SKU2.T": {"priceDimensions": {"SKU2.T.R": {"unit": "Hrs", "pricePerUnit": {"USD": "45.0000000000"}}}}}}},
+    {"product": {"sku": "SKU3", "attributes": {"instanceType": "g6.xlarge", "regionCode": "us-east-1"}}, "terms": {"OnDemand": {"SKU3.T": {"priceDimensions": {"SKU3.T.R": {"unit": "Hrs", "pricePerUnit": {"USD": "0.8000000000"}}}}}}},
+    {"product": {"sku": "SKU4", "attributes": {"instanceType": "p5e.48xlarge", "regionCode": "us-east-1"}}, "terms": {"OnDemand": {"SKU4.T": {"priceDimensions": {"SKU4.T.R": {"unit": "Hrs", "pricePerUnit": {"USD": "0.0000000000"}}}}}}},
+    {"product": {"sku": "SKU5", "attributes": {"instanceType": "m7i.large", "regionCode": "us-east-1"}}, "terms": {"OnDemand": {"SKU5.T": {"priceDimensions": {"SKU5.T.R": {"unit": "Hrs", "pricePerUnit": {"USD": "0.1000000000"}}}}}}}
+  ]
+}

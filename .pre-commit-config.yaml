@@ -1,0 +1,45 @@
+# pip install pre-commit && pre-commit install
+# The local hooks use the project's own tool versions (uv and bun must be on PATH).
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+        args: [--markdown-linebreak-ext=md]
+      - id: check-yaml
+      - id: check-json
+        exclude: ^frontend/tsconfig.*\.json$ # JSON with comments
+      - id: check-added-large-files
+        args: [--maxkb=500]
+      - id: detect-private-key
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.8
+    hooks:
+      - id: ruff-check
+        args: [--fix]
+        files: ^backend/
+      - id: ruff-format
+        files: ^backend/
+
+  - repo: local
+    hooks:
+      - id: mypy
+        name: mypy (strict)
+        entry: bash -c 'cd backend && uv run mypy'
+        language: system
+        files: ^backend/servecheck/.*\.py$
+        pass_filenames: false
+      - id: prettier
+        name: prettier
+        entry: bash -c 'cd frontend && bunx prettier --check .'
+        language: system
+        files: ^frontend/
+        pass_filenames: false
+      - id: oxlint
+        name: oxlint
+        entry: bash -c 'cd frontend && bun run lint'
+        language: system
+        files: ^frontend/.*\.(ts|tsx)$
+        pass_filenames: false

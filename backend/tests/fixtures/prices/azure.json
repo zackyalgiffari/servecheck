@@ -1,0 +1,19 @@
+{
+  "_comment": "Synthetic, in the shape of the Azure Retail Prices API. Prices are made up.",
+  "page1": {
+    "Items": [
+      {"armSkuName": "Standard_ND96isr_H100_v5", "armRegionName": "region-a", "retailPrice": 90.0, "unitOfMeasure": "1 Hour", "type": "Consumption", "skuName": "ND96isr H100 v5", "productName": "Virtual Machines NDsr H100 v5 Series"},
+      {"armSkuName": "Standard_ND96isr_H100_v5", "armRegionName": "region-b", "retailPrice": 95.0, "unitOfMeasure": "1 Hour", "type": "Consumption", "skuName": "ND96isr H100 v5", "productName": "Virtual Machines NDsr H100 v5 Series"},
+      {"armSkuName": "Standard_ND96isr_H100_v5", "armRegionName": "region-a", "retailPrice": 20.0, "unitOfMeasure": "1 Hour", "type": "Consumption", "skuName": "ND96isr H100 v5 Spot", "productName": "Virtual Machines NDsr H100 v5 Series"},
+      {"armSkuName": "Standard_ND96isr_H100_v5", "armRegionName": "region-a", "retailPrice": 99.0, "unitOfMeasure": "1 Hour", "type": "Consumption", "skuName": "ND96isr H100 v5", "productName": "Virtual Machines NDsr H100 v5 Series Windows"}
+    ],
+    "NextPageLink": "https://prices.azure.com/api/retail/prices?page=2"
+  },
+  "page2": {
+    "Items": [
+      {"armSkuName": "Standard_ND96isr_MI300X_v5", "armRegionName": "region-c", "retailPrice": 40.0, "unitOfMeasure": "1 Hour", "type": "Consumption", "skuName": "ND96isr MI300X v5", "productName": "Virtual Machines NDMI300Xv5 Srs"},
+      {"armSkuName": "Standard_NC40ads_H100_v5", "armRegionName": "region-c", "retailPrice": 7.0, "unitOfMeasure": "1 Hour", "type": "Consumption", "skuName": "NC40ads H100 v5", "productName": "Virtual Machines NCadsH100v5 Series"}
+    ],
+    "NextPageLink": null
+  }
+}

@@ -1,0 +1,20 @@
+# Run ServeCheck in Docker on this machine:  docker compose up -d   ->   http://127.0.0.1:8000
+# Your API keys go in .env next to this file (cp .env.example .env). See docs/running-locally.md.
+services:
+  servecheck:
+    image: ghcr.io/zackyalgiffari/servecheck:latest
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000" # this machine only
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - servecheck-data:/data
+      # For AWS prices (SERVECHECK_AWS_ENABLED=true, and an image built with --build-arg EXTRAS=aws), share your AWS
+      # credentials read-only:
+      # - ~/.aws:/home/servecheck/.aws:ro
+    restart: unless-stopped
+
+volumes:
+  servecheck-data:

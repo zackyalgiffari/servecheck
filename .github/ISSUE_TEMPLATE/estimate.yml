@@ -1,0 +1,29 @@
+name: Estimate far from a measured run
+description: ServeCheck's TPOT differs a lot from what you measured.
+labels: [accuracy]
+body:
+  - type: textarea
+    id: setup
+    attributes:
+      label: Setup
+      description: Model, precision, GPU and count, engine and version, concurrency, input and output lengths.
+    validations:
+      required: true
+  - type: input
+    id: measured
+    attributes:
+      label: Measured median TPOT (ms)
+    validations:
+      required: true
+  - type: input
+    id: estimated
+    attributes:
+      label: ServeCheck's estimate (ms)
+    validations:
+      required: true
+  - type: textarea
+    id: run
+    attributes:
+      label: Benchmark command and result
+      description: The vllm bench serve (or SGLang) command, and the result JSON if you can share it.
+      render: text

@@ -1,0 +1,12 @@
+{
+  "_comment": "Synthetic, in the shape of the OCI price list API. Prices are made up.",
+  "items": [
+    {"partNumber": "X1", "displayName": "Oracle Cloud Infrastructure - Compute - GPU - H100", "metricName": "GPU Per Hour", "serviceCategory": "Compute - GPU", "currencyCodeLocalizations": [{"currencyCode": "USD", "prices": [{"model": "PAY_AS_YOU_GO", "value": 9}]}]},
+    {"partNumber": "X2", "displayName": "Compute - GPU - L40S", "metricName": "GPU Per Hour", "serviceCategory": "Compute - GPU", "currencyCodeLocalizations": [{"currencyCode": "USD", "prices": [{"model": "PAY_AS_YOU_GO", "value": 3}]}]},
+    {"partNumber": "X3", "displayName": "Compute - GPU - A100 - v2", "metricName": "GPU Per Hour", "serviceCategory": "Compute - GPU", "currencyCodeLocalizations": [{"currencyCode": "USD", "prices": [{"model": "PAY_AS_YOU_GO", "value": 4}]}]},
+    {"partNumber": "X4", "displayName": "OCI - Compute - GPU - H100T", "metricName": "GPU Per Hour", "serviceCategory": "Compute - GPU", "currencyCodeLocalizations": [{"currencyCode": "USD", "prices": [{"model": "PAY_AS_YOU_GO", "value": 1}]}]},
+    {"partNumber": "X5", "displayName": "Oracle Compute Cloud@Customer - Compute - GPU - L40S", "metricName": "GPU Per Hour", "serviceCategory": "Compute - GPU", "currencyCodeLocalizations": [{"currencyCode": "USD", "prices": [{"model": "PAY_AS_YOU_GO", "value": 0.5}]}]},
+    {"partNumber": "X6", "displayName": "Compute - GPU - H200", "metricName": "GPU Per Hour", "serviceCategory": "Compute - GPU", "currencyCodeLocalizations": [{"currencyCode": "EUR", "prices": [{"model": "PAY_AS_YOU_GO", "value": 8}]}]},
+    {"partNumber": "X7", "displayName": "Compute - Standard - E5 - OCPU", "metricName": "OCPU Per Hour", "serviceCategory": "Compute", "currencyCodeLocalizations": [{"currencyCode": "USD", "prices": [{"model": "PAY_AS_YOU_GO", "value": 0.03}]}]}
+  ]
+}

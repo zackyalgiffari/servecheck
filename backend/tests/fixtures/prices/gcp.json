@@ -1,0 +1,19 @@
+{
+  "_comment": "Synthetic, in the shape of the Cloud Billing Catalog API v1 (Compute Engine SKUs). Prices are made up.",
+  "page1": {
+    "skus": [
+      {"description": "Nvidia L4 GPU running in Americas", "category": {"resourceFamily": "Compute", "resourceGroup": "GPU", "usageType": "OnDemand"}, "serviceRegions": ["us-central1", "us-east4"], "pricingInfo": [{"pricingExpression": {"usageUnit": "h", "tieredRates": [{"startUsageAmount": 0, "unitPrice": {"currencyCode": "USD", "units": "0", "nanos": 500000000}}]}}]},
+      {"description": "G2 Instance Core running in Americas", "category": {"resourceFamily": "Compute", "resourceGroup": "CPU", "usageType": "OnDemand"}, "serviceRegions": ["us-central1", "us-east4"], "pricingInfo": [{"pricingExpression": {"usageUnit": "h", "tieredRates": [{"startUsageAmount": 0, "unitPrice": {"currencyCode": "USD", "units": "0", "nanos": 25000000}}]}}]},
+      {"description": "Spot Preemptible Nvidia L4 GPU running in Americas", "category": {"resourceFamily": "Compute", "resourceGroup": "GPU", "usageType": "Preemptible"}, "serviceRegions": ["us-central1"], "pricingInfo": [{"pricingExpression": {"usageUnit": "h", "tieredRates": [{"startUsageAmount": 0, "unitPrice": {"currencyCode": "USD", "units": "0", "nanos": 100000000}}]}}]}
+    ],
+    "nextPageToken": "p2"
+  },
+  "page2": {
+    "skus": [
+      {"description": "G2 Instance Ram running in Americas", "category": {"resourceFamily": "Compute", "resourceGroup": "RAM", "usageType": "OnDemand"}, "serviceRegions": ["us-central1", "us-east4"], "pricingInfo": [{"pricingExpression": {"usageUnit": "GiBy.h", "tieredRates": [{"startUsageAmount": 0, "unitPrice": {"currencyCode": "USD", "units": "0", "nanos": 3000000}}]}}]},
+      {"description": "G2 Custom Instance Core running in Americas", "category": {"resourceFamily": "Compute", "resourceGroup": "CPU", "usageType": "OnDemand"}, "serviceRegions": ["us-central1"], "pricingInfo": [{"pricingExpression": {"usageUnit": "h", "tieredRates": [{"startUsageAmount": 0, "unitPrice": {"currencyCode": "USD", "units": "1", "nanos": 0}}]}}]},
+      {"description": "Nvidia H100 80GB GPU running in Americas", "category": {"resourceFamily": "Compute", "resourceGroup": "GPU", "usageType": "OnDemand"}, "serviceRegions": ["us-central1"], "pricingInfo": [{"pricingExpression": {"usageUnit": "h", "tieredRates": [{"startUsageAmount": 0, "unitPrice": {"currencyCode": "USD", "units": "10", "nanos": 0}}]}}]}
+    ],
+    "nextPageToken": ""
+  }
+}

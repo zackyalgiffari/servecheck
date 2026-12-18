@@ -1,0 +1,16 @@
+**/node_modules
+**/__pycache__
+**/.pytest_cache
+**/.mypy_cache
+**/.ruff_cache
+**/.venv
+**/*.tsbuildinfo
+frontend/dist
+backend/tests
+.git
+.github
+docs
+.env
+.env.*
+!.env.example
+*.md
